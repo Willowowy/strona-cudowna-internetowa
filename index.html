@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>szczerze?</title>
+<meta name="description" content="OFICJALNA STRONA OFICJALNEGO POLSKIEGO ZWIĄZKU HYDRAULIKÓW (ten serwer discord, albo kanał na youtube)">
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<style>
+
+
+*{font-family: Verdana, Geneva, Tahoma, sans-serif;}
+a { color: #40ff00; }
+p{color: white;}
+
+@keyframes textBlink {
+    0%, 49% { color: #33ff00; }
+    50%, 100% { color: transparent; }
+}
+
+
+@keyframes imgBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+
+#counter{ 
+    position:absolute; 
+    left:12px; 
+    top:12px; 
+    color:#000000; 
+    padding:6px 10px; 
+    border-radius:8px; 
+    font-weight:600; 
+    border-color: #000000; 
+}
+#counter span{ 
+    color:#C7FF00; 
+    margin-left:6px; 
+}
+
+body {
+    overflow-y: hidden; 
+    overflow-x: hidden; 
+    margin:0; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    height:100vh; 
+    background:#fff; 
+}
+
+#btn { 
+    width:400px; 
+    cursor:pointer; 
+}
+
+
+#coming-soon-banner {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #104901, #00ff00);
+    color: #000000;
+    padding: 20px 60px;
+
+    text-align: center;
+    font-size: 50px;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0 4px 16px rgba(51, 255, 0, 0.4);
+    border: 3px solid #000000;
+    border-top: none;
+    width: auto;
+    max-width: 90%;
+}
+
+#panel {
+    position:absolute;
+    right:-150px;
+    top:50%;
+    transform:translateY(-50%);
+    width:170px;
+    height:300px;
+    background:rgb(147, 147, 147);
+    border-radius:20px;
+    text-align:center;
+    transition: right 0.3s;
+}
+
+#panel:hover {
+    right:0;
+}
+
+#panel2{
+    position: absolute;
+    left: -150px;
+    top: 20%;
+    background-color: rgb(156, 156, 156);
+    width: 200px;
+    height: 370px;
+    border-radius: 20px;
+    transition: left 0.3s;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    padding: 10px;
+    align-content: flex-start;
+}
+button{
+    width: 100%;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #000000;
+    background-color: #666666;
+}
+#panel2:hover {
+    left:0;
+}
+button img{
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+#equals{
+    grid-column: 1 / 3;
+    background-color: #666666;
+    color: white;
+    font-weight: bold;
+}
+#clear{
+    grid-column: 3 / 4;
+    background-color: #666666;
+    color: white;
+    font-weight: bold;
+}
+
+#test{
+    background-color: rgb(0, 58, 19);
+    color: #33ff00;
+    width: 100%;
+    text-align: left;
+    margin: 0 0 5px 0;
+    padding: 5px 0px 5px 8px;
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    animation: textBlink 1s infinite;
+}
+
+#test img {
+    animation: imgBlink 1s infinite;
+    vertical-align: middle;
+}
+
+</style>
+</head>
+<body>
+
+<img id="btn" src="przyciskOn.png">
+<audio id="sound" src="szczerze.mp3"></audio>
+
+<div id="counter">Naciśnięć:<span id="click-count">0</span></div>
+
+<script>
+window.onload = () => {
+
+    (function(){
+        const btn = document.getElementById('btn');
+        const sound = document.getElementById('sound');
+        const countEl = document.getElementById('click-count');
+        const STORAGE_KEY = 'clickCount';
+        const COOLDOWN_MS = 3000;
+        let cooldown = false;
+
+        let clickCount = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        if (!Number.isFinite(clickCount)) clickCount = 0;
+        countEl.textContent = clickCount;
+
+        btn.addEventListener('click', () => {
+            if (cooldown) return;
+            cooldown = true;
+            btn.src = 'przyciskOff.png';
+
+            clickCount++;
+            localStorage.setItem(STORAGE_KEY, clickCount);
+            countEl.textContent = clickCount;
+
+            const useSecret = Math.random() < 1/15;
+            const audio = useSecret ? new Audio('sekret.mp3') : sound;
+            audio.play().catch(()=>{});
+
+            setTimeout(() => {
+                btn.src = 'przyciskOn.png';
+                cooldown = false;
+            }, COOLDOWN_MS);
+        });
+    })();
+
+    const display = document.getElementById('test');
+    const panel2 = document.getElementById('panel2');
+    const equalsBtn = document.getElementById('equals');
+
+    let displayValue = '';
+
+    const allButtons = panel2.querySelectorAll('button');
+
+    allButtons.forEach(btn => {
+        if(btn.querySelector('img')) {
+            btn.addEventListener('click', () => {
+                displayValue += ' <img src="kajti.png" height="20px" width="20px"> ';
+                display.innerHTML = displayValue || 'WYNIK';
+            });
+            return;
+        }
+
+        if(btn === equalsBtn){
+            return;
+        }
+
+        btn.addEventListener('click', () => {
+            const text = btn.textContent.trim();
+
+            if(['+', '-', '*', '/'].includes(text)) {
+                displayValue += ' ' + text + ' ';
+            } else {
+                displayValue += text;
+            }
+
+            display.innerHTML = displayValue || 'WYNIK';
+        });
+    });
+
+    equalsBtn.addEventListener('click', () => {
+        if(displayValue.trim() === '') return;
+
+        if(displayValue.includes('img src="kajti.png"')) {
+            displayValue = '<a href="https://perla.pl/produkty/perla-bezalkoholowa/" target="_blank" style="color:#33ff00; text-decoration:none;">TWÓJ WYNIK JEST TUTAJ</a>';
+            display.innerHTML = displayValue;
+        } else {
+            const randomResult = Math.floor(Math.random() * 1000) - 500;
+            displayValue = String(randomResult);
+            display.innerHTML = displayValue;
+        }
+    });
+
+    const clearBtn = document.getElementById('clear');
+    clearBtn.addEventListener('click', () => {
+        displayValue = '';
+        display.innerHTML = 'WYNIK';
+    });
+};
+</script>
+
+
+
+
+
+<div id="panel2">
+    <p id="test">WYNIK</p>
+
+    <button>1</button><button>2</button><button>3</button>
+    <button>4</button><button>5</button><button>6</button>
+    <button>7</button><button>8</button><button>9</button>
+    <button>0</button><button>+</button><button>-</button>
+    <button>*</button><button>/</button>
+    <button><img height="40px" width="40px" src="kajti.png" alt=""></button>
+
+    <button id="equals">=</button><button id="clear">C</button>
+</div>
+
+</body>
+</html>
